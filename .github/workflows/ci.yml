@@ -1,0 +1,25 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install pandas scikit-learn lightgbm matplotlib nbformat nbclient ipykernel
+      - name: Notebook runs end to end on a synthetic fixture
+        run: |
+          python tests/make_fixture.py /tmp/fixture 3000
+          mkdir -p out
+          RUNWAY_DATA_ROOT=/tmp/fixture RUNWAY_OUT=out python tools/run_notebook.py
+      - name: Browser model matches the notebook
+        run: node tests/parity.test.mjs out/web_model
+      - name: Shipped model matches its own parity vectors
+        run: if [ -f web/model/runway_model.json ]; then node tests/parity.test.mjs web/model; fi
+      - name: Worker behaviour
+        run: node tests/worker.test.mjs

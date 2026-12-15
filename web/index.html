@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Runway: fund a pet's wait for a home</title>
+  <meta name="description" content="Predict how long a listed pet will wait, turn it into a costed care goal, and raise it.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23205b4a'/%3E%3Cpath d='M7 22h18' stroke='%23f3c969' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='13' r='3' fill='%23fff'/%3E%3Ccircle cx='20' cy='13' r='3' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/plan" aria-label="Runway home"><span class="logo" aria-hidden="true"></span>Runway</a>
+    <nav aria-label="Main">
+      <a href="#/plan" data-nav="plan">Plan a fundraiser</a>
+      <a href="#/campaigns" data-nav="campaigns">Campaigns</a>
+      <a href="#/model" data-nav="model">Model card</a>
+      <a href="#/about" data-nav="about">How it works</a>
+    </nav>
+    <span id="mode-badge" class="badge" title="Payments are simulated">sandbox</span>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <div id="overlay" class="overlay" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-body"></div>
+      <div id="turnstile-slot"></div>
+      <p id="dialog-error" class="error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" class="ghost" id="dialog-cancel">Cancel</button>
+        <button type="button" id="dialog-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    Sandbox demo: no real payments are taken. Predictions run in your browser; nothing you type is sent anywhere
+    unless you create a campaign. Not affiliated with or endorsed by PetFinder.my.
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

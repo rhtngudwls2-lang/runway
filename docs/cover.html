@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Runway cover</title>
+<style>
+  html, body { margin: 0; }
+  body { width: 1600px; height: 900px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #f6f3ec; color: #1d2b26; display: grid; grid-template-columns: 1.1fr 1fr; overflow: hidden; }
+  .left { padding: 150px 0 0 110px; }
+  .brand { display: flex; align-items: center; gap: 18px; font-size: 40px; font-weight: 800; }
+  .logo { width: 56px; height: 56px; border-radius: 14px; background: #205b4a; position: relative; }
+  .logo::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 14px; height: 6px; border-radius: 3px; background: #f3c969; }
+  h1 { font-size: 76px; line-height: 1.04; margin: 60px 0 28px; letter-spacing: -1px; }
+  p { font-size: 30px; color: #4b5b55; margin: 0; max-width: 700px; line-height: 1.35; }
+  .tags { display: flex; gap: 14px; margin-top: 54px; }
+  .tags span { background: #205b4a; color: #fff; font-weight: 700; font-size: 22px; padding: 10px 18px; border-radius: 999px; }
+  .tags span.alt { background: #f3c969; color: #4a3a0c; }
+  .right { display: flex; align-items: center; justify-content: center; }
+  .runway { width: 560px; display: grid; gap: 26px; }
+  .band { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 18px; font-size: 26px; font-weight: 700; color: #4b5b55; }
+  .track { height: 30px; background: #e6dfcf; border-radius: 999px; overflow: hidden; }
+  .track i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #205b4a, #2f7d65); }
+  .band.hl { color: #205b4a; }
+  .band.hl .track i { background: linear-gradient(90deg, #c98a14, #f3c969); }
+  .caption { font-size: 22px; color: #6a7973; margin-top: 8px; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <div class="brand"><span class="logo"></span>Runway</div>
+    <h1>Fund the wait,<br>not a guess.</h1>
+    <p>Predicted adoption wait becomes a costed care goal, with listing fixes ranked by days saved. All of it runs in the browser.</p>
+    <div class="tags"><span>Classical ML in the browser</span><span class="alt">Near-zero running cost</span></div>
+  </div>
+  <div class="right">
+    <div class="runway" aria-hidden="true">
+      <div class="band"><span>same day</span><div class="track"><i style="width:6%"></i></div></div>
+      <div class="band"><span>1-7 days</span><div class="track"><i style="width:24%"></i></div></div>
+      <div class="band hl"><span>8-30 days</span><div class="track"><i style="width:62%"></i></div></div>
+      <div class="band"><span>31-90 days</span><div class="track"><i style="width:40%"></i></div></div>
+      <div class="band"><span>100+ days</span><div class="track"><i style="width:18%"></i></div></div>
+      <div class="caption">Illustration of the band chart shown for each listing</div>
+    </div>
+  </div>
+</body>
+</html>
