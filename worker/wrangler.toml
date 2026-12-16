@@ -2,13 +2,12 @@ name = "runway-api"
 main = "src/index.js"
 compatibility_date = "2026-11-01"
 
-# Create the namespace with: npx wrangler kv namespace create RUNWAY_KV
-# then paste the returned id below.
+# Created with: npx wrangler kv namespace create RUNWAY_KV
 [[kv_namespaces]]
 binding = "RUNWAY_KV"
-id = "PASTE_KV_NAMESPACE_ID"
+id = "9dcef48433714c2ab0316741d924c0de"
 
 [vars]
-ALLOWED_ORIGIN = "*"
+ALLOWED_ORIGIN = "https://rhtngudwls2-lang.github.io"
 SPONSOR_POOL_RM = "500"
 DUP_THRESHOLD = "0.8"
