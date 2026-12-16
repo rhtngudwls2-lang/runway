@@ -1,9 +1,9 @@
 // Deployment settings. Leave apiBase empty to run fully in the browser sandbox (GitHub Pages only).
-// turnstileSiteKey below is Cloudflare's public test key that always passes; replace it with your own site key
-// when the Worker is deployed with a matching TURNSTILE_SECRET.
+// turnstileSiteKey is the public site key of this site's Turnstile widget; the Worker holds the matching
+// TURNSTILE_SECRET. For a local dry run, Cloudflare's test site key 1x00000000000000000000AA always passes.
 window.RUNWAY_CONFIG = {
   apiBase: "https://runway-api.rhtngudwls2.workers.dev",
-  turnstileSiteKey: "1x00000000000000000000AA",
+  turnstileSiteKey: "0x4AAAAAAGyPbv5IMBhcqTwU",
   sponsorPoolRm: 500,
   dupThreshold: 0.8,
   notebookUrl: "",
