@@ -6,6 +6,6 @@ window.RUNWAY_CONFIG = {
   turnstileSiteKey: "0x4AAAAAAGyPbv5IMBhcqTwU",
   sponsorPoolRm: 500,
   dupThreshold: 0.8,
-  notebookUrl: "",
-  repoUrl: "",
+  notebookUrl: "https://www.kaggle.com/code/hyungjinjeon93/notebooke3472c9ec3",
+  repoUrl: "https://github.com/rhtngudwls2-lang/runway",
 };

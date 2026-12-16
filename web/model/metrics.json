@@ -1,0 +1,342 @@
+{
+ "eda": {
+  "n_listings": 14993,
+  "n_rescuers": 5595,
+  "top10_rescuer_share": 0.1271926899219636,
+  "share_single_listing_rescuers": 0.6761394101876675,
+  "band_share": [
+   0.027346094844260656,
+   0.20609617821650103,
+   0.2692589875275128,
+   0.21736810511572066,
+   0.2799306342960048
+  ],
+  "share_no_adoption_100d": 0.2799306342960048,
+  "share_empty_description": 0.000867071299939972,
+  "share_mostly_non_latin_description": 0.003534982992062963,
+  "share_dogs": 0.5423864470086041,
+  "median_photos": 3.0
+ },
+ "results": {
+  "Prior (band frequencies)": {
+   "qwk_argmax": 0.0,
+   "qwk_expected": 0.0,
+   "logloss": 1.4664467332623867,
+   "mae_days": 41.09503731133911,
+   "brier_100d": 0.20177936816134853
+  },
+  "Logistic regression (tabular)": {
+   "qwk_argmax": 0.30891967437179746,
+   "qwk_expected": 0.2514832057297347,
+   "logloss": 1.3804451183022888,
+   "mae_days": 37.039683908320775,
+   "brier_100d": 0.17397164435948356
+  },
+  "LightGBM (tabular)": {
+   "qwk_argmax": 0.3392221368491031,
+   "qwk_expected": 0.2515807435188717,
+   "logloss": 1.3647340913614578,
+   "mae_days": 36.715874063483554,
+   "brier_100d": 0.16855339297066665
+  },
+  "LightGBM (tabular + text) - deployed": {
+   "qwk_argmax": 0.3408941440100214,
+   "qwk_expected": 0.2556623158501823,
+   "logloss": 1.3627036430094448,
+   "mae_days": 36.587796661321185,
+   "brier_100d": 0.1679742259471178
+  }
+ },
+ "leakage_random_cv": {
+  "qwk_argmax": 0.3803343835943822,
+  "qwk_expected": 0.323152173117513,
+  "logloss": 1.3138281245429393,
+  "mae_days": 34.84360508086133,
+  "brier_100d": 0.15676282929549099
+ },
+ "ablation_rescuer_volume": {
+  "qwk_argmax": 0.34467194783211763,
+  "qwk_expected": 0.2673706160800827,
+  "logloss": 1.3426473322027543,
+  "mae_days": 36.23686765306802,
+  "brier_100d": 0.16293103100564166
+ },
+ "segments": [
+  {
+   "segment": "age",
+   "value": "<=3 mo",
+   "n": 7952,
+   "qwk": 0.25393577808822265,
+   "logloss": 1.3936759650058839,
+   "mae_days": 33.86044279000828
+  },
+  {
+   "segment": "age",
+   "value": "4-12 mo",
+   "n": 4259,
+   "qwk": 0.2510228713013106,
+   "logloss": 1.3362174008666199,
+   "mae_days": 40.134933942142226
+  },
+  {
+   "segment": "age",
+   "value": ">12 mo",
+   "n": 2782,
+   "qwk": 0.35147392290249435,
+   "logloss": 1.314721256514336,
+   "mae_days": 38.95323889915848
+  },
+  {
+   "segment": "description",
+   "value": "Latin text",
+   "n": 13426,
+   "qwk": 0.3407455892575312,
+   "logloss": 1.3642105250974088,
+   "mae_days": 36.39107808733169
+  },
+  {
+   "segment": "description",
+   "value": "short/empty",
+   "n": 1514,
+   "qwk": 0.3220043367587443,
+   "logloss": 1.3684582283366913,
+   "mae_days": 38.332327589163135
+  },
+  {
+   "segment": "description",
+   "value": "mostly non-Latin",
+   "n": 53,
+   "qwk": 0.5458584576324976,
+   "logloss": 0.8165934336046655,
+   "mae_days": 36.586357975096426
+  },
+  {
+   "segment": "rescuer size",
+   "value": "11+",
+   "n": 5732,
+   "qwk": 0.3502262100084421,
+   "logloss": 1.3513990055913303,
+   "mae_days": 31.516089395155525
+  },
+  {
+   "segment": "rescuer size",
+   "value": "2-10",
+   "n": 5478,
+   "qwk": 0.3242130969271727,
+   "logloss": 1.3875433551133751,
+   "mae_days": 37.773412727384155
+  },
+  {
+   "segment": "rescuer size",
+   "value": "1 listing",
+   "n": 3783,
+   "qwk": 0.3288204286997862,
+   "logloss": 1.3438631034311481,
+   "mae_days": 42.555605606541505
+  },
+  {
+   "segment": "species",
+   "value": "dog",
+   "n": 8132,
+   "qwk": 0.3483372238865864,
+   "logloss": 1.3347655730696046,
+   "mae_days": 36.10462724239605
+  },
+  {
+   "segment": "species",
+   "value": "cat",
+   "n": 6861,
+   "qwk": 0.31668189285882886,
+   "logloss": 1.3958172393876378,
+   "mae_days": 37.16047319749654
+  }
+ ],
+ "ece_100d": 0.0184159274046928,
+ "goal": {
+  "median_goal_rm": 618.7082900355452,
+  "p25_goal_rm": 409.3155847401234,
+  "p75_goal_rm": 831.5393368739019,
+  "median_expected_days": 48.84254673997361
+ },
+ "what_if": [
+  {
+   "change": "photos: 0-2 -> 5",
+   "n_eligible": 5934,
+   "mean_days_saved": 4.216281798429274,
+   "share_improved": 0.9398382204246714
+  },
+  {
+   "change": "add a video",
+   "n_eligible": 14419,
+   "mean_days_saved": 0.5651884216375113,
+   "share_improved": 0.9821069422290034
+  },
+  {
+   "change": "vaccinated: no/unsure -> yes",
+   "n_eligible": 9095,
+   "mean_days_saved": -1.3298692013661155,
+   "share_improved": 0.13468938977460143
+  },
+  {
+   "change": "sterilized: no/unsure -> yes",
+   "n_eligible": 11892,
+   "mean_days_saved": -5.522043770818844,
+   "share_improved": 0.07349478641103263
+  },
+  {
+   "change": "fee -> free",
+   "n_eligible": 2330,
+   "mean_days_saved": 3.981119745711935,
+   "share_improved": 0.9489270386266094
+  }
+ ],
+ "pawpularity": [
+  {
+   "model": "mean baseline",
+   "rmse": 20.5919431699085
+  },
+  {
+   "model": "ridge on flags",
+   "rmse": 20.59486823667878
+  },
+  {
+   "model": "LightGBM on flags",
+   "rmse": 20.595923611389544
+  }
+ ],
+ "pawpularity_gain_pct": -0.014204908910955128,
+ "duplicates": {
+  "threshold_table": [
+   {
+    "threshold": 0.6,
+    "pairs_same_rescuer": 11398,
+    "pairs_cross_rescuer": 587,
+    "listings_flagged_cross": 199,
+    "share_listings_flagged": 0.013272860668311879
+   },
+   {
+    "threshold": 0.7,
+    "pairs_same_rescuer": 7543,
+    "pairs_cross_rescuer": 310,
+    "listings_flagged_cross": 130,
+    "share_listings_flagged": 0.00867071299939972
+   },
+   {
+    "threshold": 0.8,
+    "pairs_same_rescuer": 4522,
+    "pairs_cross_rescuer": 109,
+    "listings_flagged_cross": 84,
+    "share_listings_flagged": 0.005602614553458281
+   },
+   {
+    "threshold": 0.9,
+    "pairs_same_rescuer": 3178,
+    "pairs_cross_rescuer": 17,
+    "listings_flagged_cross": 31,
+    "share_listings_flagged": 0.0020676315613953177
+   }
+  ],
+  "at_threshold": {
+   "threshold": 0.8,
+   "pairs_same_rescuer": 4522.0,
+   "pairs_cross_rescuer": 109.0,
+   "listings_flagged_cross": 84.0,
+   "share_listings_flagged": 0.005602614553458281
+  }
+ },
+ "simulation": {
+  "funds_p10_rm": 382.0900315413841,
+  "funds_p50_rm": 689.8935491891546,
+  "funds_p90_rm": 1177.0574868649203,
+  "funds_p50_usd": 160.44036027654755,
+  "pro_share_of_funds": 0.03891418772302432,
+  "paid_cost_per_1000_at_1k_usd": 5.00540044425,
+  "paid_cost_per_1000_at_100k_usd": 0.05540044424999999,
+  "funds_to_cost_ratio_at_100k": 2896.0121610675997,
+  "worker_calls_per_1000": 4400,
+  "model_kb_gz": 241.7822265625
+ },
+ "assumptions": {
+  "supporters_per_1000": 900,
+  "listers_per_1000": 100,
+  "donor_conversion": [
+   0.01,
+   0.02,
+   0.04
+  ],
+  "avg_gift_rm": [
+   15,
+   30,
+   60
+  ],
+  "owner_share_of_listers": 0.5,
+  "pro_conversion": [
+   0.03,
+   0.08,
+   0.15
+  ],
+  "pro_price_rm": [
+   5,
+   6,
+   10
+  ],
+  "payment_fee": [
+   0.02,
+   0.03,
+   0.04
+  ],
+  "fx_rm_per_usd": 4.3,
+  "worker_calls_supporter": 4,
+  "worker_calls_lister": 8,
+  "kv_writes_per_donation": 3,
+  "kv_writes_per_lister": 3
+ },
+ "cost_table": [
+  {
+   "monthly active users": 1000,
+   "worker requests / month": 4400,
+   "free plan cost (USD)": "0",
+   "paid plan upper bound (USD)": 5.01,
+   "paid cost per 1,000 users (USD)": 5.0054,
+   "model download (GB)": 0.23
+  },
+  {
+   "monthly active users": 10000,
+   "worker requests / month": 44000,
+   "free plan cost (USD)": "0",
+   "paid plan upper bound (USD)": 5.05,
+   "paid cost per 1,000 users (USD)": 0.5054,
+   "model download (GB)": 2.31
+  },
+  {
+   "monthly active users": 100000,
+   "worker requests / month": 440000,
+   "free plan cost (USD)": "exceeds free plan",
+   "paid plan upper bound (USD)": 5.54,
+   "paid cost per 1,000 users (USD)": 0.0554,
+   "model download (GB)": 23.06
+  },
+  {
+   "monthly active users": 1000000,
+   "worker requests / month": 4400000,
+   "free plan cost (USD)": "exceeds free plan",
+   "paid plan upper bound (USD)": 10.4,
+   "paid cost per 1,000 users (USD)": 0.0104,
+   "model download (GB)": 230.58
+  }
+ ],
+ "importance_top": {
+  "Breed1": 0.1832,
+  "Age": 0.1797,
+  "PhotoAmt": 0.0984,
+  "text_score": 0.0886,
+  "desc_chars": 0.0594,
+  "Sterilized": 0.0531,
+  "desc_words": 0.0494,
+  "State": 0.0381
+ },
+ "n_trees": 635,
+ "n_terms": 5000,
+ "n_rounds": 127,
+ "lightgbm": "4.6.0"
+}
